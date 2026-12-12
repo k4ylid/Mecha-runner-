@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="tokens.css"></head>
+<body><div class="phone" id="phone"></div>
+<script src="core.js"></script><script src="ember.js"></script><script src="paper.js"></script><script src="pixel.js"></script><script src="manor.js"></script><script src="screens.js"></script>
+<script>
+Promise.all([document.fonts.load('400 20px Fraunces'),document.fonts.load('italic 600 20px Fraunces'),document.fonts.load('400 16px Silkscreen'),document.fonts.load('700 16px Silkscreen'),document.fonts.load('700 16px Inter')])
+.then(async()=>{ const s=new URLSearchParams(location.search).get('s'); await SCREENS[s](document.getElementById('phone')); await document.fonts.ready; done(); })
+.catch(e=>{document.title='ERR '+e.message; console.error(e.stack)});
+</script></body></html>

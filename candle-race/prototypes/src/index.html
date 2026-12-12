@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="lib.js"></script>
+<script src="p1.js"></script><script src="p2.js"></script><script src="p3.js"></script><script src="p4.js"></script>
+<script src="p5.js"></script><script src="p6.js"></script><script src="p7.js"></script>
+<script>
+document.fonts.load('700 20px Caladea').then(()=>Promise.all(['Inter','Inter Display','JetBrains Mono','Caladea','DejaVu Serif'].map(f=>document.fonts.load('400 12px "'+f+'"')))).then(()=>{
+  const p=+new URLSearchParams(location.search).get('p');
+  board(eval('P'+p)); document.title='done';
+});
+</script></body></html>

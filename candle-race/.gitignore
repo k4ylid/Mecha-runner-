@@ -1,0 +1,8 @@
+node_modules/
+game/.godot/
+game/build/
+*.keystore
+*.pass
+*.apk
+*.aab
+*.idsig

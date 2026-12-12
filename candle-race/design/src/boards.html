@@ -1,0 +1,78 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="tokens.css"><style>
+body { background: #0b0806; color: var(--wax); font-family: var(--ui); }
+.board { padding: 72px 80px 80px; background: radial-gradient(90% 60% at 50% 0%, #22150c 0%, #0b0806 70%); }
+.kicker { font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.btitle { margin-top: 10px; font-family: var(--display); font-weight: 600; font-size: 56px; line-height: 60px; letter-spacing: -0.02em; font-variation-settings: 'opsz' 144; }
+.bsub { margin-top: 12px; font-size: 18px; line-height: 28px; color: var(--wax-64); max-width: 920px; }
+.row { display: flex; gap: 40px; margin-top: 56px; align-items: flex-start; }
+.dev { width: 340px; flex: none; }
+.frame { width: 340px; height: 736px; border-radius: 52px; padding: 10px; background: linear-gradient(145deg, #3a332e, #121010 40%, #24201c); box-shadow: 0 40px 80px rgba(0,0,0,.6), inset 0 0 0 1.5px rgba(255,255,255,.08); position: relative; }
+.frame img { width: 320px; height: 693px; border-radius: 42px; display: block; }
+.frame::after { content: ''; position: absolute; top: 22px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #050505; }
+.cap { margin-top: 22px; text-align: center; }
+.cap b { display: block; font-family: var(--display); font-size: 22px; font-weight: 600; }
+.cap span { display: block; margin-top: 4px; font-size: 14px; color: var(--wax-64); }
+.arrow { align-self: center; color: var(--wax-64); font-size: 28px; margin-top: -60px; }
+/* design system */
+.ds { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; margin-top: 48px; }
+.panel { border-radius: 28px; background: rgba(255,240,225,.04); border: 1px solid var(--line); padding: 36px; }
+.panel h3 { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
+.ts { display: grid; grid-template-columns: 210px 1fr; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
+.ts small { font-size: 13px; color: var(--wax-64); line-height: 18px; }
+.sw { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.chipc { border-radius: 16px; height: 92px; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 12px; font-weight: 600; border: 1px solid rgba(255,255,255,.08); }
+.chipc i { font-style: normal; opacity: .7; font-weight: 500; }
+.rules { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.rules li { display: grid; grid-template-columns: 28px 1fr; font-size: 16px; line-height: 24px; color: var(--wax-80); }
+.rules li::before { content: '—'; color: var(--gold); }
+.rules b { color: var(--wax); }
+.hudspec { position: relative; margin-top: 8px; }
+.hudspec img { width: 100%; border-radius: 18px; display: block; }
+.anno { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 14px; font-size: 13px; color: var(--wax-64); text-align: center; }
+.anno div:first-child { text-align: left; } .anno div:last-child { text-align: right; }
+.anno b { display: block; color: var(--wax); font-size: 14px; }
+.pxfont { font-family: 'Silkscreen'; }
+</style></head><body><div id="b"></div>
+<script>
+const dev = (src, t, s) => `<div class="dev"><div class="frame"><img src="../screens/${src}.png"></div><div class="cap"><b>${t}</b><span>${s}</span></div></div>`;
+const B = {
+  overview: `<div class="board" style="width:2160px"><div class="kicker">Candle Race · one app, four worlds</div><div class="btitle">Pick a world, keep one flame alive</div>
+    <div class="bsub">All four worlds share one HUD layout (score left, flame meter in the centre, pause right) and one results screen, so a player who switches worlds never has to relearn the controls. Each world keeps its own art, camera and core twist.</div>
+    <div class="row">${dev('home', 'Home', 'Daily Seed + 2×2 world grid')}${dev('ember-game', 'Ember Noir', 'Top-down · drag + hold')}${dev('paper-game', 'Paper Theatre', 'Side stage · tap + hold')}${dev('pixel-game', 'Wax & Pixel', '3 lanes · swipe')}${dev('manor-game', 'Manor Ghost Run', 'First-person · swipe + time')}</div></div>`,
+  results: `<div class="board" style="width:1760px"><div class="kicker">Results &amp; ads · same slots in every world</div><div class="btitle">One results layout, four skins</div>
+    <div class="bsub">The optional rewarded ad always sits in the same place, with the same gold gradient and an "AD" chip, so players learn to recognise it. The banner appears on this screen only, ≥ 60 dp below the last control to rule out accidental taps. Nothing ever plays during a run.</div>
+    <div class="row">${dev('ember-results', 'Ember Noir', 'Relight · once per run')}${dev('paper-results', 'Paper Theatre', 'Double wax · costumes')}${dev('pixel-results', 'Wax & Pixel', '5 s continue countdown')}${dev('manor-results', 'Manor Ghost Run', 'Relight at last sconce')}</div></div>`,
+  system: `<div class="board" style="width:2160px"><div class="kicker">Design system v1</div><div class="btitle">Rules every screen follows</div>
+    <div class="ds"><div style="display:flex;flex-direction:column;gap:40px">
+      <div class="panel"><h3>Type scale</h3>
+        <div class="ts"><small>Display · Fraunces 600<br>42 / 48 · opsz 144</small><div style="font-family:var(--display);font-weight:600;font-size:42px;letter-spacing:-.02em">Candle Race</div></div>
+        <div class="ts"><small>Title · Fraunces 600<br>34 / 40</small><div style="font-family:var(--display);font-weight:600;font-size:34px">The flame went out</div></div>
+        <div class="ts"><small>Card · Fraunces 600<br>17 / 22</small><div style="font-family:var(--display);font-weight:600;font-size:17px">Manor Ghost Run</div></div>
+        <div class="ts"><small>HUD value · Inter 750<br>28 / 30 · tabular nums</small><div style="font-weight:750;font-size:28px;font-variant-numeric:tabular-nums">0:42.1 &nbsp; 248<span style="font-size:15px;color:var(--wax-64)"> m</span></div></div>
+        <div class="ts"><small>Body · Inter 400<br>15 / 20</small><div style="font-size:15px">A draft caught you at 412 m</div></div>
+        <div class="ts"><small>Label · Inter 600 caps<br>12 / 16 · +6% · minimum size</small><div style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--wax-64)">Best 530 · Sconces</div></div>
+        <div class="ts"><small>Pixel world<br>3×5 bitmap on 3 dp grid</small><div><div style="width:390px;height:72px;border-radius:12px;background:url(../screens/pixel-game.png) 0 -36px/390px 844px;image-rendering:pixelated"></div></div></div>
+      </div>
+      <div class="panel"><h3>Colour</h3><div class="sw">
+        <div class="chipc" style="background:#0d0a08">Soot<i>#0D0A08</i></div><div class="chipc" style="background:#f6ecdf;color:#2a1203">Wax<i>#F6ECDF</i></div>
+        <div class="chipc" style="background:#ff8a3d;color:#2a1203">Ember<i>#FF8A3D</i></div><div class="chipc" style="background:#ffc46b;color:#2a1203">Gold<i>#FFC46B</i></div>
+        <div class="chipc" style="background:linear-gradient(135deg,#ffd88a,#ffae4f 45%,#ff7a2e);color:#2a1203">Reward<i>ads only</i></div>
+        <div class="chipc" style="background:#c8e1ff;color:#0b1a2e">Draft cold<i>danger, all worlds</i></div><div class="chipc" style="background:#2c3878">Paper night<i>#2C3878</i></div>
+        <div class="chipc" style="background:#3a3350">Pixel stone<i>8-step ramp</i></div><div class="chipc" style="background:#7fd6ff;color:#06222e">Ghost<i>#7FD6FF</i></div><div class="chipc" style="background:#355a6b">Hero cloak<i>#355A6B</i></div>
+      </div></div></div>
+      <div style="display:flex;flex-direction:column;gap:40px">
+      <div class="panel"><h3>HUD anatomy · fixed in all worlds</h3><div class="hudspec"><img src="../screens/manor-game.png" style="height:150px;object-fit:cover;object-position:top"></div>
+        <div class="anno"><div><b>Score · left</b>28 dp value + 12 dp label</div><div><b>Flame meter · centre</b>112 dp · world line below</div><div><b>Pause · right</b>48 dp touch target</div></div></div>
+      <div class="panel"><h3>Non-negotiables</h3><ul class="rules">
+        <li><span><b>Warm = you, cold = danger.</b> Drafts are always pale blue and drawn over the darkness, so they're readable before you can see the walls.</span></li>
+        <li><span><b>8 dp grid,</b> 20 dp screen margins, touch targets ≥ 48 dp, text ≥ 12 sp, contrast ≥ 4.5 : 1.</span></li>
+        <li><span><b>One HUD, one results layout.</b> Worlds re-skin colour and type, never position.</span></li>
+        <li><span><b>Ads:</b> rewarded ads are opt-in and always marked "AD"; banners appear on results only; no interstitials in session 1; nothing during a run.</span></li>
+        <li><span><b>Pixel world</b> has no mixed pixel sizes: art, HUD and menus all use the 3 dp grid, and thumbnails are scaled by whole numbers.</span></li>
+        <li><span><b>Flicker</b> stays below 3 Hz with soft amplitude, plus a "Reduce flicker" setting (photosensitivity).</span></li>
+        <li><span><b>Hint pills</b> show only in the first 3 runs of each world, then disappear.</span></li>
+      </ul></div></div></div></div>`,
+};
+document.getElementById('b').innerHTML = B[new URLSearchParams(location.search).get('b')];
+Promise.all([...document.images].map(i => i.decode().catch(() => 0))).then(() => document.fonts.ready).then(() => document.title = 'done');
+</script></body></html>
